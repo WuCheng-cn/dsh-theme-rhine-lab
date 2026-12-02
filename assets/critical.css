@@ -1,0 +1,80 @@
+/* dsh-theme-rhine-lab — critical, injected into <head> before React mounts */
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url("/dsh-rhine/fonts/JetBrainsMono-400.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:500;font-display:swap;src:url("/dsh-rhine/fonts/JetBrainsMono-500.woff2") format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:700;font-display:swap;src:url("/dsh-rhine/fonts/JetBrainsMono-700.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:300;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-300.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:400;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-400.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:500;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-500.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:600;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-600.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:700;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-700.woff2") format("woff2")}
+@font-face{font-family:"Montserrat";font-style:normal;font-weight:800;font-display:swap;src:url("/dsh-rhine/fonts/Montserrat-800.woff2") format("woff2")}
+
+/* palette: --rl-dn runs 0 → 1 and the whole sheet follows it. Same trick as
+   the reference page (registered custom property + a 140ms linear hop), so
+   light/dark swaps inherit the original's fast cut instead of fading. */
+@property --rl-dn{syntax:'<number>';inherits:true;initial-value:0}
+:root{
+ --rl-dn:0;
+ --rl-paper:color-mix(in srgb,#E7E5E1,#0B0B0C calc(var(--rl-dn)*100%));
+ --rl-paper-2:color-mix(in srgb,#EFECE5,#0F1011 calc(var(--rl-dn)*100%));
+ --rl-card:color-mix(in srgb,#F6F5F2,#151618 calc(var(--rl-dn)*100%));
+ --rl-card-2:color-mix(in srgb,#FBFAF8,#1A1B1D calc(var(--rl-dn)*100%));
+ --rl-tab:color-mix(in srgb,#E2E0DC,#1D1E20 calc(var(--rl-dn)*100%));
+ --rl-code:color-mix(in srgb,#F1EFEA,#101112 calc(var(--rl-dn)*100%));
+ --rl-ink:color-mix(in srgb,#121315,#F2F0EB calc(var(--rl-dn)*100%));
+ --rl-ink-soft:color-mix(in srgb,#2E3034,#DCD9D3 calc(var(--rl-dn)*100%));
+ --rl-mute:color-mix(in srgb,#85827C,#77746E calc(var(--rl-dn)*100%));
+ --rl-mute-2:color-mix(in srgb,#A5A29B,#6C6964 calc(var(--rl-dn)*100%));
+ --rl-faint:color-mix(in srgb,#C9C6C0,#2B2B2D calc(var(--rl-dn)*100%));
+ --rl-line:color-mix(in srgb,rgba(18,19,21,.14),rgba(242,240,235,.16) calc(var(--rl-dn)*100%));
+ --rl-line-2:color-mix(in srgb,rgba(18,19,21,.3),rgba(242,240,235,.32) calc(var(--rl-dn)*100%));
+ --rl-hair:color-mix(in srgb,rgba(18,19,21,.075),rgba(242,240,235,.09) calc(var(--rl-dn)*100%));
+ --rl-hover:color-mix(in srgb,rgba(18,19,21,.05),rgba(242,240,235,.06) calc(var(--rl-dn)*100%));
+ --rl-active:color-mix(in srgb,rgba(18,19,21,.09),rgba(242,240,235,.1) calc(var(--rl-dn)*100%));
+ --rl-sel:color-mix(in srgb,rgba(255,123,0,.18),rgba(255,123,0,.26) calc(var(--rl-dn)*100%));
+ --rl-orange:#FF7B00;
+ --rl-orange-soft:color-mix(in srgb,#FFA347,#FF8A22 calc(var(--rl-dn)*100%));
+ --rl-lime:#B9E432;
+ --rl-lime-ink:color-mix(in srgb,#6E8A10,#B9E432 calc(var(--rl-dn)*100%));
+ --rl-red:color-mix(in srgb,#C0362B,#FF5A47 calc(var(--rl-dn)*100%));
+ --rl-red-soft:color-mix(in srgb,#E2685C,#FF7A6A calc(var(--rl-dn)*100%));
+ --rl-mono:"JetBrains Mono","SF Mono","Cascadia Mono",Consolas,"Microsoft YaHei UI",monospace;
+ --rl-display:"Montserrat","Segoe UI","Microsoft YaHei UI",sans-serif;
+ --rl-text:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei UI","PingFang SC","Hiragino Sans GB",Helvetica,Arial,sans-serif;
+ color-scheme:light;
+ transition:--rl-dn .14s linear;
+}
+:root[data-rl-dark]{--rl-dn:1;color-scheme:dark}
+html{background:var(--rl-paper)}
+
+
+#rl-boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--rl-paper);color:var(--rl-ink);font-family:var(--rl-mono);overflow:hidden;opacity:1;transition:opacity .5s ease}
+#rl-boot[data-out]{opacity:0;pointer-events:none}
+#rl-boot[data-gone]{display:none}
+#rl-boot::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--rl-hair) 1px,transparent 1px),linear-gradient(90deg,var(--rl-hair) 1px,transparent 1px);background-size:74px 74px;-webkit-mask-image:radial-gradient(circle at 50% 44%,#000 0 34%,transparent 72%);mask-image:radial-gradient(circle at 50% 44%,#000 0 34%,transparent 72%)}
+#rl-boot::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(0deg,rgba(18,19,21,.05) 0 1px,transparent 1px 3px)}
+:root[data-rl-dark] #rl-boot::after{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 3px)}
+.rl-boot-lock{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
+.rl-boot-mark{width:min(42vw,272px);height:auto;color:var(--rl-ink);overflow:visible}
+.rl-boot-mark .rl-ring{stroke:currentColor;stroke-width:100;stroke-dasharray:1;stroke-dashoffset:1}
+.rl-boot-mark .rl-glyphs{opacity:0;transform-origin:center}
+.rl-boot-cap{margin:0;font-family:var(--rl-display);font-size:9px;font-weight:600;line-height:1;letter-spacing:.44em;text-indent:.44em;color:var(--rl-mute);text-transform:uppercase}
+.rl-boot-foot{position:relative;width:min(42vw,272px);margin-top:44px;display:flex;flex-direction:column;gap:12px}
+.rl-boot-log{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;min-height:72px}
+.rl-boot-log li{display:flex;align-items:baseline;gap:8px;font-size:9px;line-height:1.45;letter-spacing:.13em;color:var(--rl-mute);opacity:0;transform:translateY(3px);transition:opacity .28s ease,transform .28s ease}
+.rl-boot-log li[data-in]{opacity:1;transform:none}
+.rl-boot-log li b{font-weight:400;color:var(--rl-ink);text-transform:uppercase}
+.rl-boot-log li i{margin-left:auto;font-style:normal;color:var(--rl-orange);letter-spacing:.1em}
+.rl-boot-bar{position:relative;height:1px;width:100%;background:var(--rl-line-2);overflow:hidden}
+.rl-boot-bar>i{position:absolute;top:0;left:0;bottom:0;width:0;display:block;background:var(--rl-ink)}
+.rl-boot-meta{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.rl-boot-pct{margin:0;font-size:32px;line-height:.86;font-weight:300;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--rl-ink)}
+.rl-boot-state{margin:0;font-size:9px;letter-spacing:.3em;color:var(--rl-mute);text-transform:uppercase}
+.rl-boot-fan{position:absolute;left:0;right:0;bottom:24px;margin:0;text-align:center;font-family:var(--rl-display);font-size:8px;font-weight:500;letter-spacing:.3em;color:var(--rl-mute);opacity:.72;text-transform:uppercase}
+@keyframes rl-boot-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes rl-boot-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ #rl-boot *{transition:none!important;animation:none!important}
+ .rl-boot-mark .rl-ring{stroke-dashoffset:0!important}
+ .rl-boot-mark .rl-glyphs{opacity:1!important}
+}

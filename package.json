@@ -1,0 +1,41 @@
+{
+  "name": "dsh-theme-rhine-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rhine Lab personnel-archive skin for the DeepSeek Harness web UI",
+  "main": "lib/index.js",
+  "files": [
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "licenses",
+    "THIRD_PARTY_NOTICES.md",
+    "scripts/build.mjs"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "theme",
+    "rhine-lab"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "AGPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WuCheng-cn/dsh-theme-rhine-lab.git"
+  },
+  "homepage": "https://github.com/WuCheng-cn/dsh-theme-rhine-lab#readme",
+  "bugs": {
+    "url": "https://github.com/WuCheng-cn/dsh-theme-rhine-lab/issues"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "prepack": "npm run build"
+  }
+}
