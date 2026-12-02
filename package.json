@@ -1,7 +1,6 @@
 {
   "name": "dsh-theme-rhine-lab",
   "version": "0.1.0",
-  "private": true,
   "type": "module",
   "description": "Rhine Lab personnel-archive skin for the DeepSeek Harness web UI",
   "main": "lib/index.js",

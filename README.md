@@ -6,7 +6,7 @@ A non-official fan theme for the DeepSeek Harness desktop GUI. An animated 3D ri
 
 ## Installation / 安装
 
-> npm and market listings are pending. The instructions below apply once the package is published. / npm 和市场尚未上架，下列安装步骤适用于发布后。
+See the [npm package page](https://www.npmjs.com/package/dsh-theme-rhine-lab) for available versions. Community market listing is managed separately. / 已发布版本以 npm 为准，社区市场收录另行审核。
 
 In DSH desktop, open **Plugins → Add plugin**, enter `dsh-theme-rhine-lab`, and restart DSH after installation. If you already have another UI theme plugin, disable it first. Switch palettes with **DAY / NIGHT** in the title bar or **Ctrl+Shift+D**. Disable or remove the plugin and restart to restore the original appearance.
 
